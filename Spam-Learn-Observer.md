@@ -18,3 +18,43 @@ Well, it's time to list some requisites.
 - A set of MSA servers which forward marked mail to the IMAP mailbox, using SMTP Authentication. These servers log to Splunk. Postfix log have been tested.
 - Splunk SDK to access Splunk logs. Please, grant access from RBL manager host to Splunk host.
 - You must say to this plugin which are the MX servers receiving the mails.
+
+## Config
+The `imap.conf` is quite simple:
+```
+[imap]
+mailhost        = popserver with IMAP access to the collect mailbox
+authuser        = administrative access
+authpassword    = administrative password
+account         = mailbox
+folder[spam]    = folder with spam marked email
+folder[ham]     = folder with ham marked email
+oldestday       = oldest age of the email to consider. USe internaldate
+
+[msa]
+msalearn	    = a regex PCRE to identify forwarding MSA
+
+[mx_hostname]
+list of your MX names
+
+[listing]
+; In MySQL Language. See at config.php for list names
+quantity[spam]          = number
+unit[spam]              = DAY|WEEK|MONTH|YEAR
+list[spam]              = list name
+; Thresholds
+; read at least <ip> ip learned by <uid> different uids
+thresholdip[spam]       = number of time the ip has been marked
+thresholduid[spam]      = number of usernames marked the same ip
+
+quantity[ham]           = the same valid for [spam]
+unit[ham]               = 
+list[ham]               = 
+;Thresholds (same mean as spam)
+thresholdip[ham]        = 
+thresholduid[ham]       = 
+
+user                    = username written to DB and to the system log.
+
+[report]
+onlyReport              = True | False (to report only without listing)
