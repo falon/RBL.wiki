@@ -6,7 +6,7 @@ The process, to be safe, need to know:
 - the MSA used to forward marked mail to the IMAP account, using SMTP-Auth
 - your MX servers
 
-Emails contained in the mailbox which aren't forwarded from known MSAs, or wich aren't received from our MX are ignored.
+Emails contained in the mailbox which aren't forwarded from known MSAs, or which aren't received from our MX will be ignored.
 
 The process collects statistics about IP originating the mails and username marking the mails. Typically usernames are not present in headers. So we look for username in Splunk log starting by the Message-ID. BTW, if the mail doesn't have a Message-ID, it will be ignored.
 
