@@ -58,3 +58,23 @@ user                    = username written to DB and to the system log.
 
 [report]
 onlyReport              = True | False (to report only without listing)
+```
+It follow template for the web report and the coordinate for Splunk SDK (already provided with this code).
+To see the report you can write following alias in your apache conf:
+```
+Alias /spamreport "/usr/local/RBL/contrib/ipImap/report"
+<Directory "/usr/local/RBL/contrib/ipImap/report">
+        AllowOverride None
+        Order allow,deny
+        Allow from all
+</Directory>
+```
+## Running
+To run this plugin you finally have to
+- switch the `$imapListActive` to **TRUE** in main `config.php`.
+- install this crontab
+```
+# Run learn spam tool every day at 8
+0 8 * * * root /usr/local/RBL/contrib/ipImap/getip.php
+```
+Have fun!
