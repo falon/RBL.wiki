@@ -1,1 +1,1 @@
-Welcome to the RBL wiki!
+Welcome to the RBL Plugins wiki!
