@@ -108,3 +108,5 @@ tag      = 'Email'
 
 The `notifyDomains.conf` contains a list of email address where to send a notification when an email address has been just listed. Every unique domain can have an email address to notify.
 The template folder contains a mail message template for this warning. Fell free to customize it.
+
+Remember that in whole situations it make no sense list envelope from address, unless this value is hardcoded by ALL clients. In a more general way, we suggest to list usernames from SMTP-Auth.
