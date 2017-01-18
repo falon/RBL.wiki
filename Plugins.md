@@ -4,5 +4,5 @@ Welcome to the RBL Plugins wiki!
 - Splunk Alarm
 - Spam Learn Observer
 
-Other usage hints
+## Other usage hints
 - Postfix usage
