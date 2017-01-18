@@ -69,6 +69,8 @@ Alias /spamreport "/usr/local/RBL/contrib/ipImap/report"
         Allow from all
 </Directory>
 ```
+You will find bad reports, with mails non contributing to listing. Many reasons determine this (no message-ID, no auth username found, Received headers malformed, malformed mails).
+
 ## Running
 To run this plugin you finally have to
 - switch the `$imapListActive` to **TRUE** in main `config.php`.
