@@ -105,3 +105,6 @@ quantity = 2
 tag      = 'Email'
 ```
 `listEmail.sh` read the arguments from Splunk result and transfers them to `listFromSplunk.php`. See at [this link](http://docs.splunk.com/Documentation/Splunk/6.5.1/Alert/Configuringscriptedalerts) to understand how scripted alerts work.
+
+The `notifyDomains.conf` contains a list of email address where to send a notification when an email address has been just listed. Every unique domain can have an email address to notify.
+The template folder contains a mail message template for this warning. Fell free to customize it.
