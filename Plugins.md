@@ -1,8 +1,8 @@
 Welcome to the RBL Plugins wiki!
 
-- RBLDNS export
+- RBLDNS Export
 - Amavis Export
-- Splunk Alarm
+- Splunk Alarm Subscriber
 - Spam Learn Observer
 
 ## Other usage hints
