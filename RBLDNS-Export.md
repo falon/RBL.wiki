@@ -13,9 +13,11 @@ By default we provide a `conf.default` header file. You can customize it using a
 
 You can export the list via crontab. For instance:
 
-`# Run export of DNSBL every 30 minutes`
-`*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'White IP'`
-`*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'Spam IP'`
+```
+# Run export of DNSBL every 30 minutes`
+*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'White IP'
+*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'Spam IP'
+```
 
 Probably you would store these files in a Rsync server folder to let them accessible to the RBLDNS host through Rsync.
 
