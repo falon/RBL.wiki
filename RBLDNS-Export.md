@@ -21,4 +21,4 @@ You can export the list via crontab. For instance:
 
 Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync.
 
-Sorry, currently I have only tested the export of IP lists. The export of networks or domains already works, or it will work with some arrangements.
+Sorry, currently I have only tested the export of IP lists. The export of networks or domains already works, or it will work with some arrangement.
