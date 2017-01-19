@@ -15,7 +15,7 @@ Well, it's time to list some requisites.
 ## Requisites
 - Webmail or collaboration suite with Spam/Ham marking feature. The procedure must forward the marked email to an IMAP accessible mailbox, in pristine form.
 - An IMAP account where to collect marked mails. You can expire oldest mails to prevent overquota.
-- A set of MSA servers which forward marked mail to the IMAP mailbox, using SMTP Authentication. These servers log to Splunk. Postfix log have been tested. So you need Postfix with SMTP-Auth enable (sasl_username).
+- A set of MSA servers which forward marked mail to the IMAP mailbox, using SMTP Authentication. These servers log to Splunk. Postfix log have been tested. So you need Postfix with SMTP-Auth enabled (sasl_username).
 - Splunk SDK to access Splunk logs. Please, grant access from RBL manager host to Splunk host. Download it from [Splunk site](http://dev.splunk.com/view/python-sdk/SP-CAAAEKC#sdk) and unzip it into Document Root `include`folder.
 - You must say to this plugin which are the MX servers receiving the mails.
 
