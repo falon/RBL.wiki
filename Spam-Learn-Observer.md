@@ -59,7 +59,7 @@ user                    = username written to DB and to the system log.
 [report]
 onlyReport              = True | False (to report only without listing)
 ```
-It follow template for the web report and the coordinate for Splunk SDK (already provided with this code).
+It follow template for the web report and the path&config for Splunk SDK (download it from Splunk site as mentioned above).
 To see the report you can write following alias in your apache conf:
 ```
 Alias /spamreport "/usr/local/RBL/contrib/ipImap/report"
