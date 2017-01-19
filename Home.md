@@ -5,8 +5,10 @@ Welcome to the RBL Plugins wiki!
 - [Splunk Alert Subscriber](Splunk-Alarm-Subscriber)
 - [Spam Learn Observer](Spam-Learn-Observer)
 
-## Other usage hints
+## Integration
 - Postfix usage
+- RBLDNS config
+- Spamassassin rules
 
 ## Intelligent relisting
 The **Splunk Alert Subscriber** and the **Spam Learn Observer** can relist an item previously delisted. The new expiration time is doubled each time starting from the second relist.
@@ -18,5 +20,3 @@ For instance, if you set a list time of 1 day, these are the real expiration tim
 * third: 2 day
 * fourth: 4 day
 * ...
-
-
