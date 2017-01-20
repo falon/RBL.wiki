@@ -2,7 +2,7 @@ Welcome to the RBL Plugins wiki!
 
 - [RBLDNS Export](RBLDNS-Export)
 - [Amavis Export](Amavis-Export)
-- [Splunk Alert Subscriber](Splunk-Alarm-Subscriber)
+- [Splunk Alert Subscriber](Splunk-Alert-Subscriber)
 - [Spam Learn Observer](Spam-Learn-Observer)
 
 ## Integration
