@@ -17,6 +17,7 @@ For instance, if you set a list time of 1 day, these are the real expiration tim
 
 * first: 1 day
 * second: 1 day
-* third: 2 day
-* fourth: 4 day
+* third: 2 days
+* fourth: 4 days
+* fifth: 8 days
 * ...
