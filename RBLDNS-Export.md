@@ -6,10 +6,18 @@ Well, go to `contrib/rbldns` and run `exportdns.php` with
 `-t <list name>`
 
 By default we provide a `conf.default` header file. You can customize it using also these special words:
-- `{rblname}`: is replaced by the DNSBL name specified in -t flag
-- `{rbltype}`: is replaced by the list type (the $field in $tables of config.php)
+- `{rblname}`: is replaced by the DNSBL name (long name of _-t_ flag)
+- `{rbltype}`: is replaced by the list type (human readable version of $bl in $tables of config.php)
 - `{year}`: the current year
+- `{date822}`: the RFC822 formatted date
+- `{rblname64}`: the encripted base64 `{rblname}`
+- `{hostname}`: the hostname of server
 - `{unixtimestamp}`: the current unix timestamp
+
+The `default.conf` provides a description field TXT with a URI for the result lookup (`lookup.php`). The `lookup.php` needs two GET parameters:
+- the object to query
+- the base64 encrypted long name of the list.
+Hint: don't change this configuration if you don't really know what you want.
 
 You can export the list via crontab. For instance:
 
