@@ -15,8 +15,8 @@ You can export the list via crontab. For instance:
 
 ```
 # Run export of DNSBL every 30 minutes`
-*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'White IP'
-*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'Spam IP'
+*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t whiteip
+*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t spamip
 ```
 But if you run a systemd OS you better like to install systemd scripts (see **systemd** folder, and run `install.sh`).
 
