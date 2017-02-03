@@ -24,8 +24,10 @@ Well, it's time to list some requisites.
 
 ## Config
 
-First, enter `getip.php` and change the following line:
-```$path='/web/RBL/';```
+First, enter `getip.php` and change the first line
+```
+$path='/web/RBL/';
+```
 with the root folder of the main RBL Manager GUI.
 
 The `imap.conf` is quite simple:
