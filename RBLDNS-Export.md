@@ -29,6 +29,21 @@ You can export the list via crontab. For instance:
 ```
 But if you run a systemd OS you better like to install systemd scripts (see **systemd** folder, and run `install.sh`).
 
-Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync.
+Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync:
+_rsync.conf_
+```
+read only = yes
+list = false
+uid = nobody
+gid = nobody
+hosts allow = _IP1_, _IP2_
+hosts deny = *
+log file = /var/log/rsyncd.log
+pid file = /run/rsyncd.pid
 
+# Module configuration
+[yourbl]
+comment = Welcome ~ rbl.example.com for Your DNSBL DNSWL
+path = /usr/local/RBL/contrib/rbldns/yourbl
+```
 Sorry, currently I have only tested the export of IP lists. The export of networks or domains already works, or it will work with some arrangement.
