@@ -17,7 +17,8 @@ By default we provide a `conf.default` header file. You can customize it using a
 The `default.conf` provides a description field TXT with a URI for the result lookup (`lookup.php`). The `lookup.php` needs two GET parameters:
 - the object to query
 - the base64 encrypted long name of the list.
-Hint: don't change this configuration if you don't really know what you want.
+
+> Hint: don't change this configuration if you don't really know what you want.
 
 You can export the list via crontab. For instance:
 
