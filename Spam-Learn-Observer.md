@@ -20,7 +20,7 @@ Well, it's time to list some requisites.
 'search (message_id="'. addslashes( $message_id ) . '" OR sasl_username) | transaction message_id queue_id maxspan=3m maxpause=2m | search sasl_username message_id=* | table sasl_username'
 ```
 - Splunk SDK to access Splunk logs. Please, grant access from RBL manager host to Splunk host. Download it from [Splunk site](http://dev.splunk.com/view/python-sdk/SP-CAAAEKC#sdk) and unzip it into Document Root `include`folder, or other location you specified in _splpath_ of `imap.conf`.
-- You must say to this plugin which are the MX servers receiving the mails.
+- You must tell to this plugin which are the MX servers receiving the mails.
 
 ## Config
 The `imap.conf` is quite simple:
