@@ -18,6 +18,7 @@ You can export the list via crontab. For instance:
 */30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'White IP'
 */30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t 'Spam IP'
 ```
+But if you run a systemd OS you better like to install systemd scripts (see **systemd** folder, and run `install.sh`).
 
 Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync.
 
