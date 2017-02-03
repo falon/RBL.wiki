@@ -23,6 +23,11 @@ Well, it's time to list some requisites.
 - You must tell to this plugin which are the MX servers receiving the mails.
 
 ## Config
+
+First, enter `getip.php` and change the following line:
+```$path='/web/RBL/';```
+with the root folder of the main RBL Manager GUI.
+
 The `imap.conf` is quite simple:
 ```
 [imap]
