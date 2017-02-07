@@ -70,13 +70,27 @@ user                    = username written to DB and to the system log.
 onlyReport              = True | False (to report only without listing)
 ```
 It follow template for the web report and the path&config for Splunk SDK (download it from Splunk site as mentioned above).
+
+Pay attentions: if you contact splunkd in localhost, https works because the certificate matches localhost. Otherwise you must:
+* change certificate to match your fqdn Splunk server name, or
+* downgrade the connection to http. To do this:
+
+1. write `splunkConn[scheme]      = http` in _imap.conf_
+2. write
+```
+[sslConfig]
+enableSplunkdSSL = false
+```
+in your Splunk local _server.conf_.
+
 To see the report you can write following alias in your apache conf:
 ```
 Alias /spamreport "/usr/local/RBL/contrib/ipImap/report"
 <Directory "/usr/local/RBL/contrib/ipImap/report">
         AllowOverride None
-        Order allow,deny
-        Allow from all
+        <RequireAll>
+                Require all granted
+        </RequireAll>
 </Directory>
 ```
 You will find bad reports, with mails non contributing to listing. Many reasons determine this (no message-ID, no auth username found, Received headers malformed, malformed mails).
