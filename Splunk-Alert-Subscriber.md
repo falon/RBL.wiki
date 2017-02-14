@@ -12,6 +12,10 @@ Usually the item is a from email address or username. Other cases not already te
 
 Splunk engages a RBL Manager script placed in $SPLUNK_HOME/bin/scripts/.
 
+* CLone or download RBL Manager to Splunk host.
+* Copy the folder `contrib/splunk/*` to `$SPLUNK_HOME/bin/scripts/`
+* Other RBL Manager files are useless, you can delete them.
+
 So, a working instance. You want list email sender envelope address which send too many mail during time. See at this Splunk alarm, based on Postfix log:
 
 ```
@@ -83,7 +87,6 @@ search = index=decentrati source=/var/log/maillog ((nrcpt AND from=$from$) OR cl
 MEDIAMessaggi by from | addcoltotals label=Total\
 labelfield=from NumMessaggi TotDestinatari
 ```
-Copy the folder `contrib/splunk/*` to `$SPLUNK_HOME/bin/scripts/`
 
 The `listEmail.conf` is the default which you find in this package. It contains the instruction to list the email returned by Splunk with the trigger threshold higher than the trigger condition:
 ```
