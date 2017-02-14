@@ -1,6 +1,6 @@
 This is an example how to Splunk can extract alarm from log to inject an action somewhere.
 
-A result from Splunk alarm must save the output result in `$SPLUNK_HOME/bin/scripts/`. This folder must be shared with the RBL Manager host.
+A result from Splunk alarm must save the output result in `$SPLUNK_HOME/bin/scripts/`. The Splunk installation must be in the same RBL Manager's host.
 
 The output result compressed file must contain:
 ```
@@ -88,6 +88,8 @@ Create the following symlink:
 lrwxrwxrwx 1 root   root     44 Sep 17  2015 listEmail.conf -> /usr/local/RBL/contrib/splunk/listEmail.conf
 lrwxrwxrwx 1 root   root     42 Sep 17  2015 listEmail.sh -> /usr/local/RBL/contrib/splunk/listEmail.sh
 lrwxrwxrwx 1 root   root     48 Mar 19  2015 listFromSplunk.php -> /usr/local/RBL/contrib/splunk/listFromSplunk.php
+lrwxrwxrwx 1 root   root     48 Mar 19  2015 function.php -> /usr/local/RBL/contrib/splunk/function.php
+lrwxrwxrwx 1 root   root     48 Mar 19  2015 config.php -> /usr/local/RBL/contrib/splunk/config.php
 ```
 The `listEmail.conf` is the default which you find in this package. It contains the instruction to list the email returned by Splunk with the trigger threshold higher than the trigger condition:
 ```
