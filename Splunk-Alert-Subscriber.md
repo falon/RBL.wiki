@@ -14,6 +14,7 @@ Splunk engages a RBL Manager script placed in $SPLUNK_HOME/bin/scripts/.
 
 * Clone or download RBL Manager to Splunk host.
 * Copy all files from the folder `contrib/splunk/*` to `$SPLUNK_HOME/bin/scripts/`
+   * You can run `createTar.sh` to make a `splunk.tgz` and unpack it in `$SPLUNK_HOME/bin/scripts/` of Splunk host.
 * Other RBL Manager files are useless, you can delete them.
 
 So, a working instance. You want list email sender envelope address which send too many mail during time. See at this Splunk alarm, based on Postfix log:
