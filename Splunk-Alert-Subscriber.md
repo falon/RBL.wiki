@@ -12,7 +12,7 @@ Usually the item is a from email address or username. Other cases not already te
 
 Splunk engages a RBL Manager script placed in $SPLUNK_HOME/bin/scripts/.
 
-* CLone or download RBL Manager to Splunk host.
+* Clone or download RBL Manager to Splunk host.
 * Copy the folder `contrib/splunk/*` to `$SPLUNK_HOME/bin/scripts/`
 * Other RBL Manager files are useless, you can delete them.
 
