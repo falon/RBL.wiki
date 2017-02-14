@@ -83,14 +83,8 @@ search = index=decentrati source=/var/log/maillog ((nrcpt AND from=$from$) OR cl
 MEDIAMessaggi by from | addcoltotals label=Total\
 labelfield=from NumMessaggi TotDestinatari
 ```
-Create the following symlink:
-```
-lrwxrwxrwx 1 root   root     44 Sep 17  2015 listEmail.conf -> /usr/local/RBL/contrib/splunk/listEmail.conf
-lrwxrwxrwx 1 root   root     42 Sep 17  2015 listEmail.sh -> /usr/local/RBL/contrib/splunk/listEmail.sh
-lrwxrwxrwx 1 root   root     48 Mar 19  2015 listFromSplunk.php -> /usr/local/RBL/contrib/splunk/listFromSplunk.php
-lrwxrwxrwx 1 root   root     48 Mar 19  2015 function.php -> /usr/local/RBL/contrib/splunk/function.php
-lrwxrwxrwx 1 root   root     48 Mar 19  2015 config.php -> /usr/local/RBL/contrib/splunk/config.php
-```
+Copy the folder `contrib/splunk/*` to `$SPLUNK_HOME/bin/scripts/`
+
 The `listEmail.conf` is the default which you find in this package. It contains the instruction to list the email returned by Splunk with the trigger threshold higher than the trigger condition:
 ```
 ;Threshold value on trigger condition; the same which engage the alert
