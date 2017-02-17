@@ -176,7 +176,7 @@ MEDIAMessaggi by sasl_username | addcoltotals label=Total\
 labelfield=sasl_username NumMessaggi TotDestinatari
 ```
 
-The `listUid.conf` is the default which you find in this package. It contains the instruction to list the email returned by Splunk with the trigger threshold higher than the trigger condition:
+The `listUid.conf` is the default which you find in this package. It contains the instruction to list the usernames returned by Splunk with the trigger threshold higher than the trigger condition:
 ```
 ;Threshold value on trigger condition; the same which engage the alert
 threshold = 4
