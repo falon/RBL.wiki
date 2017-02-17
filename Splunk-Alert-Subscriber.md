@@ -114,7 +114,95 @@ The `template` folder contains a mail message template for this warning. Fell fr
 **Remember that in whole situations it makes no sense to list envelope from address, unless this value is hardcoded by ALL clients.** In a more general way, we suggest to list usernames from SMTP-Auth.
 
 ### Postfix How to
-1. Customize your `doc/client_gran.sql` and run it on the MySQL DB.
+1. Customize your `doc/client_grant.sql` and run it on the MySQL DB.
 1. Go to your Postfix server and add the file `mysql-senderrbl.cf`
 1. In `main.cf`, `smtpd_sender_restrictions` zone, add `check_sender_access mysql:/etc/postfix/mysql-senderrbl.cf`
+1. Reload Postfix and good luck!
+
+## Blocklist a sender account (username)
+The special non-DNSBL blocklist UID can be used to list spammer account. Using SMTP-AUTH you can find out spammer username and block it. [Postfix](http://www.postfix.org/SASL_README.html#postfix_build) can query directly the DB.
+So, a working instance. A Splunk alarm checks username with fraudolent behavior:
+```
+[Abuse Sender AUTH]
+action.email = 1
+action.email.include.trigger_time = 1
+action.email.include.view_link = 0
+action.email.inline = 1
+action.email.message.alert = The alert for abuse sending messages was trigged.\
+\
+Username sending more than 100 recips and 50 msgs over 5 minutes, goes on  for successive intervals of 5 minutes for 20 minutes. So it has blocklisted.\
+More details following.\
+\
+    Your RBL Manager\
+    http://server.example.com/RBL
+action.email.reportServerEnabled = 0
+action.email.sendresults = 1
+action.email.subject = Your mail server has been abused - $name$
+action.email.to = postmaster@example.com
+action.script = 1
+action.script.filename = listUid.sh
+alert.digest_mode = True
+alert.severity = 5
+alert.suppress = 0
+alert.track = 0
+alert_condition = search FattoreX>=4
+auto_summarize.dispatch.earliest_time = -1d@h
+counttype = custom
+cron_schedule = */20 * * * *
+dispatch.earliest_time = -20m@m
+dispatch.latest_time = @m
+enableSched = 1
+search = | savedsearch "Detailed Statistics Auth" sasl_username=* log=*maillog | search TotDestinatari>100 AND  NumMessaggi>50 AND NOT sasl_username=Total | streamstats count(sasl_username) as FattoreX by sasl_username
+
+
+[Detailed Statistics Auth]
+action.email.reportServerEnabled = 0
+action.email.useNSSubject = 1
+alert.track = 0
+dispatch.earliest_time = -20m@m
+dispatch.latest_time = @m
+display.general.timeRangePicker.show = 0
+display.general.type = statistics
+display.page.search.tab = statistics
+display.visualizations.show = 0
+request.ui_dispatch_app = postfix
+request.ui_dispatch_view = search
+search = source=/var/log/$log$ process="postfix/*" (nrcpt OR sasl_username=$sasl_username$)\
+| transaction queue_id host maxspan=4m maxpause=3m startswith="sasl_method=PLAIN OR sasl_method=LOGIN" endswith="(queue active)"\
+| bucket _time span=5m\
+| eval Periodo = strftime(_time,"%d %b %Y - %H:%M")." to ".strftime(_time+300,"%H:%M")\
+| stats count(sasl_username) AS NumMessaggi sum(nrcpt) AS TotDestinatari by Periodo sasl_username | streamstats avg(NumMessaggi) AS\
+MEDIAMessaggi by sasl_username | addcoltotals label=Total\
+labelfield=sasl_username NumMessaggi TotDestinatari
+```
+
+The `listUid.conf` is the default which you find in this package. It contains the instruction to list the email returned by Splunk with the trigger threshold higher than the trigger condition:
+```
+;Threshold value on trigger condition; the same which engage the alert
+threshold = 4
+
+;Blacklist name
+typedesc  = 'UID'
+
+;How long to list's parameters in MySQL language ;)
+unit = 'DAY'
+quantity = 2
+
+;Syslog */
+tag      = 'Uid'
+```
+`listUid.sh` read the arguments from Splunk result and transfers them to `listFromSplunk.php`. See at [this link](http://docs.splunk.com/Documentation/Splunk/6.5.1/Alert/Configuringscriptedalerts) to understand how scripted alerts work. `listUid.sh` is:
+
+```
+#!/bin/bash
+cd /opt/splunk/bin/scripts/
+./listFromSplunk.php -c listUid.conf "$1" "$2" "$3" "$4" "$5" "$6" "$7" "$8"
+```
+
+The `notifyDomains.conf` contains a list of email address where to send a notification when an UID containing a domain (such as <user@domain>) has get listed. Every unique domain can have a different email address to be notified. The `notifyDomains.conf` configuration is global for every email/username list.
+
+### Postfix How to
+1. Customize your `doc/client_grant.sql` and run it on the MySQL DB (If you don't already).
+1. Go to your Postfix server and add the file `mysql-sasl_access.cf`
+1. In `main.cf`, `smtpd_sender_restrictions` zone, add `check_sasl_access mysql:/etc/postfix/mysql-sasl_access.cf`
 1. Reload Postfix and good luck!
