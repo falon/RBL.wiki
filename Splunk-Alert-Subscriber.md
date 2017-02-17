@@ -18,6 +18,7 @@ Splunk engages a RBL Manager script placed in $SPLUNK_HOME/bin/scripts/.
    * You can run `createTar.sh` to make a `splunk.tgz` and unpack it in `$SPLUNK_HOME/bin/scripts/` of Splunk host.
 * Other RBL Manager files are useless, you can delete them.
 
+## Blocklist a sender envelope email address
 So, a working instance. You want list email sender envelope address which send too many mail during time. See at this Splunk alarm, based on Postfix log:
 
 ```
@@ -110,4 +111,10 @@ tag      = 'Email'
 The `notifyDomains.conf` contains a list of email address where to send a notification when an email address has been just listed. Every unique domain can have an email address to notify.
 The `template` folder contains a mail message template for this warning. Fell free to customize it.
 
-Remember that in whole situations it makes no sense to list envelope from address, unless this value is hardcoded by ALL clients. In a more general way, we suggest to list usernames from SMTP-Auth.
+**Remember that in whole situations it makes no sense to list envelope from address, unless this value is hardcoded by ALL clients.** In a more general way, we suggest to list usernames from SMTP-Auth.
+
+### Postfix How to
+1. Customize your `doc/client_gran.sql` and run it on the MySQL DB.
+1. Go to your Postfix server and add the file `mysql-senderrbl.cf`
+1. In `main.cf`, `smtpd_sender_restrictions` zone, add `check_sender_access mysql:/etc/postfix/mysql-senderrbl.cf`
+1. Reload Postfix and good luck!
