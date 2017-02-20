@@ -12,6 +12,8 @@ Usually the item is a from email address or username. Other cases not already te
 
 Splunk engages a RBL Manager script placed in $SPLUNK_HOME/bin/scripts/.
 
+_Pay attention: you should follow below steps before to move the `contrib` folder to `/usr/local/RBL` or elsewhere. You will break symlink otherwise._
+
 * Clone or download RBL Manager to Splunk host.
 * Copy `contrib/splunk/template-default` to `contrib/splunk/template`
 * Copy `contrib/splunk/listEmail.con-default` to `contrib/splunk/listEmail.conf`
