@@ -14,6 +14,7 @@ Splunk engages a RBL Manager script placed in $SPLUNK_HOME/bin/scripts/.
 
 * Clone or download RBL Manager to Splunk host.
 * Copy `contrib/splunk/template-default` to `contrib/splunk/template`
+* Copy `contrib/splunk/listEmail.con-default` to `contrib/splunk/listEmail.conf`
 * Copy `contrib/splunk/notifyDomains.conf-default` to `contrib/splunk/notifyDomains.conf`
 * Copy all files from the folder `contrib/splunk/*` to `$SPLUNK_HOME/bin/scripts/`
    * You can run `createTar.sh` to make a `splunk.tgz` and unpack it in `$SPLUNK_HOME/bin/scripts/` of Splunk host.
