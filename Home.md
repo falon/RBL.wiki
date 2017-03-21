@@ -8,7 +8,7 @@ Welcome to the RBL Plugins wiki!
 ## Integration
 - [Postfix Usage](Postfix-usage)
 - [RBLDNS config](DNS-Config)
-- Spamassassin rules
+- [Spamassassin rules](Spamassassin-Rules)
 
 ## Intelligent relisting
 The **Splunk Alert Subscriber** and the **Spam Learn Observer** can relist an item previously delisted. The new expiration time is doubled each time starting from the second relist.
