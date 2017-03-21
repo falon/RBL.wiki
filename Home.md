@@ -6,7 +6,7 @@ Welcome to the RBL Plugins wiki!
 - [Spam Learn Observer](Spam-Learn-Observer)
 
 ## Integration
-- Postfix usage
+- [Postfix Usage](Postfix-usage)
 - RBLDNS config
 - Spamassassin rules
 
