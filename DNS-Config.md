@@ -42,6 +42,7 @@ zone "spamdomain.rbl.example.com" IN {
         forwarders { 127.0.0.1 port 1053; };
 };
 ```
+You can replace _example.com_ with your own domain, or just use a _.local_ domain.
 
 # Employ the lists
 How to employ these configured lists?
