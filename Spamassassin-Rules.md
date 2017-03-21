@@ -1,5 +1,5 @@
 Every DNSBL list can be used to make Spamassassin network rules.
-We provide here some instances taken from default RBL Manager config.
+We provide here some instances suitable for default RBL Manager config.
 
 ```
 ##
