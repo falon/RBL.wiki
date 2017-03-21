@@ -31,7 +31,7 @@ if can(Mail::SpamAssassin::Plugin::URIDNSBL::has_tflags_domains_only)
 
 urirhssub       URIBL_RBLM_SPAM  spamdomain.rbl.example.com.        A   127.0.0.2
 body            URIBL_RBLM_SPAM  eval:check_uridnsbl('URIBL_RBLM_SPAM')
-describe        URIBL_RBLM_SPAM  Contains an URL listed in the URIBL gold
+describe        URIBL_RBLM_SPAM  Contains an URL listed in the Spam URIBL RBLM
 tflags          URIBL_RBLM_SPAM  net domains_only
 endif
 
