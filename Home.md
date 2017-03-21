@@ -7,7 +7,7 @@ Welcome to the RBL Plugins wiki!
 
 ## Integration
 - [Postfix Usage](Postfix-usage)
-- RBLDNS config
+- [RBLDNS config](DNS-Config)
 - Spamassassin rules
 
 ## Intelligent relisting
