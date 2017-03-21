@@ -15,7 +15,7 @@ dbname = rbl
 query = SELECT network FROM whitenet WHERE ((inet_aton('%s') & netmask) = network) AND active = '1' AND `exp` > NOW()
 result_format = permit
 ```
-#Postscreen combined DNSBL
+# Postscreen combined DNSBL
 If you have exported your IP lists over DNS server, you can add your DNSBL to your Postscreen:
 
 ```
