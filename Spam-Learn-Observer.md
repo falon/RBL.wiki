@@ -1,6 +1,6 @@
 Many webmails provide a tool to mark as spam/non spam received messages. When you mark the mail, a pristine copy of that is redirected to an email address.
 
-With this tool you access through IMAP to the trap email address and you collect all marked mails. So you can define rules to list sender originating IP addresses.
+With this tool you access through IMAP to the trap email account and you collect all marked mails. So you can define rules to list sender originating IP addresses.
 
 The process, to be safe, needs to know:
 - the MSA used to forward marked mail to the IMAP account, using SMTP-Auth
