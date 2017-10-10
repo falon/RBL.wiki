@@ -4,6 +4,7 @@ Welcome to the RBL Plugins wiki!
 - [Amavis Export](Amavis-Export)
 - [Splunk Alert Subscriber](Splunk-Alert-Subscriber)
 - [Spam Learn Observer](Spam-Learn-Observer)
+- [miltertab List](miltertab)
 
 ## Integration
 - [Postfix Usage](Postfix-usage)
