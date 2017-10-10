@@ -3,14 +3,17 @@
 # Config
 A special list of milter is proposed. In `config.php` a list of networks or ips could be configured with the key
 `'milter'        => TRUE`
-If this happens, then the key `'name'` refers to the DB name for the list
-`        'Milter Networks'       => array (`
-                `'name'          => 'miltermap',`
-                `'field'         => 'network',`
-                `'active'        => TRUE,`
-                `'bl'            => FALSE,`
-                `'milter'        => TRUE`
-                `),`
+If this happens, then the key `'name'` refers to the DB name for the list. An example is:
+```
+        'Milter Networks'       => array (
+                'name'          => 'miltermap',
+                'field'         => 'network',
+                'active'        => TRUE,
+                'bl'            => FALSE,
+                'milter'        => TRUE
+                ),
+
+```
 
 Each milter list must have a new mysql DB, configured as shown in _doc/miltermap/db.sql_. By default, we provide two DB:
 - miltertab: a milter list of networks
