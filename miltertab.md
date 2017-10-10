@@ -22,7 +22,7 @@ You can set multiple milter names for a single client, but if you select also th
 ## Network client and intersection
 While usual networks in a list can't overlap to avoid confusion when used with applications like RBLDNSD, with milter list you can create intersecting networks. You must first create a smaller network, then the including larger networks to allow this mechanism.
 
-The milter results will be the union of milters for each network where the client IP lives. The Postfix query must grant that only 'DISABLED' returns, if a resulting network contains it. See at the example in _miltertab_ lookup table file.
+The milter results will be the union of milters for each network where the client IP lives. The Postfix query must grant that only 'DISABLED' returns, if a resulting network contains it. See at the example in _smtpd_milter_map_ lookup table file.
 
 ## Fast setup
 If you agree with default configuration, then do the follow:
