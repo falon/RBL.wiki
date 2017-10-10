@@ -1,4 +1,4 @@
-**Postfix 3.2** introduces a client lookup table for milters configuration. Each result must return a set of configurations, or the single key 'DISABLED' if no milter applies. If the lookup return no results, then the default Postfix milter configuration can applies.
+**Postfix 3.2** introduces a client lookup table for milters configuration. Each result must return a set of configurations, or the single key 'DISABLE' if no milter applies. If the lookup return no results, then the default Postfix milter configuration can applies.
 
 # Config
 A special list of milter is proposed. In `config.php` a list of networks or ips could be configured with the key
@@ -26,14 +26,14 @@ The table `config` associates a short milter `name` (used in listing operations)
 
 By default we provide an example with milter DKIM and DMARC with the default configuration for OpenDKIM and OpenDMARC. You can modify these values as desired.
 
-A special value 'DISABLE ALL' refers to the config 'DISABLED'. This association must be kept. If you configure in the list a client (network or ip) with the 'DISABLE ALL' milter, then all milters are DISABLED for this client.
+A special value 'DISABLE ALL' refers to the config 'DISABLE'. This association must be kept. If you configure in the list a client (network or ip) with the 'DISABLE ALL' milter, then all milters are disabled for this client.
 
 You can set multiple milter names for a single client, but if you select also the 'DISABLE ALL' milter, then only this configuration will be set. This is required by Postfix, see at [documentation](http://www.postfix.org/MILTER_README.html#per-client).
 
 ## Network client and intersection
 While usual networks in a list can't overlap to avoid confusion when used with applications like RBLDNSD, with milter list you can create intersecting networks. You must first create a smaller network, then the including larger networks to allow this mechanism.
 
-The milter results will be the union of milters for each network where the client IP lives. The Postfix query must grant that only 'DISABLED' returns, if a resulting network contains it. See at the example in _smtpd_milter_map_ lookup table file.
+The milter results will be the union of milters for each network where the client IP lives. The Postfix query must grant that only 'DISABLE' returns, if a resulting network contains it. See at the example in _smtpd_milter_map_ lookup table file.
 
 ## Empty responses
 Every list must be used in conjunction with a default Postfix `smtpd_milter` setting. If there isn't a default `smtpd_milter` and the lookup table return no result an error could be released. See at [Postifx documentation](http://www.postfix.org/postconf.5.html#smtpd_milter_maps).
