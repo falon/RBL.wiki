@@ -24,10 +24,30 @@ You can export the list via crontab. For instance:
 
 ```
 # Run export of DNSBL every 30 minutes`
-*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t whiteip
-*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.pl -f ../conf.default -t spamip
+*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.php -f ../conf.default -t whiteip
+*/30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.php -f ../conf.default -t spamip
 ```
 But if you run a systemd OS you better like to install systemd scripts (see **systemd** folder, and run `install.sh`).
+An example of systemd service is like this _/usr/lib/systemd/system/rbl-rbldns@.service_:
+```
+[Unit]
+Description = RBLDNS Exporter for %i list
+AssertPathExists=/usr/local/RBL/contrib/rbldns/yourbl
+After = syslog.target
+
+[Service]
+WorkingDirectory=/usr/local/RBL/contrib/rbldns/yourbl
+Type = simple
+Restart=always
+RestartSec=1800s
+ExecStart = /usr/local/RBL/contrib/rbldns/exportdns.php -f ../conf.default -t %i
+
+[Install]
+WantedBy=multi-user.target
+```
+Enable an instance %i for each list name. For example
+`systemctl enable rbl-rbldns@spamip.service`
+`systemct start rbl-rbldns@spamip.service`
 
 Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync:
 _rsync.conf_
