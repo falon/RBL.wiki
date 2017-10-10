@@ -15,8 +15,8 @@ If this happens, then the key `'name'` refers to the DB name for the list. An ex
 ```
 
 Each milter list must have a new mysql DB, configured as shown in _doc/miltermap/db.sql_. By default, we provide two DB:
-- miltertab: a milter list of networks
-- milteriptab: a milter list of ips
+- miltermap: a milter list of networks
+- milteripmap: a milter list of ips
 
 You can create new DBs like these. The table providing listing feature must always be named `ips` for ips list, or `net` for networks list.
 
