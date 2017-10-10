@@ -3,15 +3,24 @@
 # Config
 A special list of milter is proposed. In `config.php` a list of networks or ips could be configured with the key
 `'milter'        => TRUE`
-If this happens, then the key `'name'` refers to the DB name for the list. Each milter list must have a new mysql DB, configured as shown in _doc/miltermap/db.sql_. By default, we provide two DB:
+If this happens, then the key `'name'` refers to the DB name for the list
+`        'Milter Networks'       => array (`
+                `'name'          => 'miltermap',`
+                `'field'         => 'network',`
+                `'active'        => TRUE,`
+                `'bl'            => FALSE,`
+                `'milter'        => TRUE`
+                `),`
+
+Each milter list must have a new mysql DB, configured as shown in _doc/miltermap/db.sql_. By default, we provide two DB:
 - miltertab: a milter list of networks
 - milteriptab: a milter list of ips
 
-You can create new DBs like these. The table providing listing feature must always named `ips` for ips list, or `net` for networks list.
+You can create new DBs like these. The table providing listing feature must always be named `ips` for ips list, or `net` for networks list.
 
 The table `milt` associates each milter to the listed clients. You never must change this table.
 
-The table `config` associates a short milter `name` to his configuration.
+The table `config` associates a short milter `name` (used in listing operations) to its configuration.
 
 By default we provide an example with milter DKIM and DMARC with the default configuration for OpenDKIM and OpenDMARC. You can modify these values as desired.
 
