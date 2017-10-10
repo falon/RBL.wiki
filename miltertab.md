@@ -36,7 +36,7 @@ While usual networks in a list can't overlap to avoid confusion when used with a
 The milter results will be the union of milters for each network where the client IP lives. The Postfix query must grant that only 'DISABLED' returns, if a resulting network contains it. See at the example in _smtpd_milter_map_ lookup table file.
 
 ## Empty responses
-This list must be used in conjunction with a default Postfix `smtpd_milter` setting. If there isn't a default `smtpd_milter` and the lookup table return no result an error could be released. See at [Postifx documentation](http://www.postfix.org/postconf.5.html#smtpd_milter_maps).
+Every list must be used in conjunction with a default Postfix `smtpd_milter` setting. If there isn't a default `smtpd_milter` and the lookup table return no result an error could be released. See at [Postifx documentation](http://www.postfix.org/postconf.5.html#smtpd_milter_maps).
 
 ## Fast setup
 If you agree with default configuration, then do the follow:
