@@ -46,8 +46,8 @@ ExecStart = /usr/local/RBL/contrib/rbldns/exportdns.php -f ../conf.default -t %i
 WantedBy=multi-user.target
 ```
 Enable an instance %i for each list name. For example
-`systemctl enable rbl-rbldns@spamip.service`
 
+`systemctl enable rbl-rbldns@spamip.service`
 `systemct start rbl-rbldns@spamip.service`
 
 Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync:
