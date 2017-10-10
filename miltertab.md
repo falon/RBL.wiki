@@ -19,6 +19,19 @@ While usual networks in a list can't overlap to avoid confusion when used with a
 The milter results will be the union of milters for each network where the client IP lives. The Postfix query must grant that only 'DISABLED' returns, if a resulting network contains it. See at the example in _miltertab_ lookup table file.
 
 ## Fast setup
-If you agree with default configuration, then 
+If you agree with default configuration, then do the follow:
+* `cd doc/miltertab`
+* with a privileged mysql user run `mysql -u <user> -h localhost -p <password> < db.sql`
+* * if your DB doesn't listen at localhost change the name also in config.php
+* `mysql -u <user> -h localhost -p <password> < grant.sql`
+* * we assume the default config.php for user db and password. Change it accordingly in grant.sql if you modified the config.php.
+* Set the `active` flag to `TRUE` in lists named `Milter Networks` and `Milter IP` in _config.php_.
+* Setup is done! Check at your main web page the presence of the two new lists.
+* The Postfix configuration depends on the type of list you choose to apply.
+* * If you want to apply a networks list, then in _main.cf_ add `smtpd_milter_maps = mysql:/etc/postfix/smtpd_milter_map`
+* * If you want to apply an ips list, then in _main.cf_ add `smtpd_milter_maps = mysql:/etc/postfix/smtpd_milterip_map`
+* * Copy the corresponding _smtpd_milter_map_ or _smtpd_milterip_map_ to _/etc/postfix_
 
+# Usage
+The usage is very simple and intuitive. A milter list is a normal list, but it contains also the "Milters" column. Here you can set the milter configuration for each listed item. Enjoy with milter networks and ips!
  
