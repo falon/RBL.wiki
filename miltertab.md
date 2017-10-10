@@ -12,7 +12,6 @@ If this happens, then the key `'name'` refers to the DB name for the list. An ex
                 'bl'            => FALSE,
                 'milter'        => TRUE
                 ),
-
 ```
 
 Each milter list must have a new mysql DB, configured as shown in _doc/miltermap/db.sql_. By default, we provide two DB:
