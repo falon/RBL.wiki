@@ -5,6 +5,7 @@ Welcome to the RBL Plugins wiki!
 - [Splunk Alert Subscriber](Splunk-Alert-Subscriber)
 - [Spam Learn Observer](Spam-Learn-Observer)
 - [miltertab List](miltertab)
+- [Security Grant](security-grant-hints)
 
 ## Integration
 - [Postfix Usage](Postfix-usage)
