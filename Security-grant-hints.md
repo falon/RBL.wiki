@@ -3,7 +3,6 @@ Pay attention at your access on mysql server.
 We can consider three accessing level.
 
 * First level is the super root access to the mysql server. You couldn't know this access, you could ask at your sysadmin.
-
 With this access you can create the databases contained in **db.sql**.
 
 * Second level is the RBL Manager access. This user can write, modify and read any table created at the above step. You can set this access running **grant.sql**.
