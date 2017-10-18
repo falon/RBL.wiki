@@ -53,6 +53,7 @@ If you agree with default configuration, then do the follow:
 * * If you want to apply a networks list, then in _main.cf_ add `smtpd_milter_maps = mysql:/etc/postfix/smtpd_milter_map`
 * * If you want to apply an ips list, then in _main.cf_ add `smtpd_milter_maps = mysql:/etc/postfix/smtpd_milterip_map`
 * * Copy the corresponding _smtpd_milter_map_ or _smtpd_milterip_map_ to _/etc/postfix_
+** Add `smtpd_milter_maps = mysql:/etc/postfix/smtpd_milter_map` or `smtpd_milter_maps = mysql:/etc/postfix/smtpd_milterip_map` to _/etc/postfix/main.cf_.
 
 # Usage
 The usage is very simple and intuitive. A milter list is a normal list, but it contains also the "Milters" column. Here you can set the milter configuration for each listed item. Enjoy with milter networks and ips!
