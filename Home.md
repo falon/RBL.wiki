@@ -23,3 +23,8 @@ For instance, if you set a list time of 1 day, these are the real expiration tim
 * fourth: 4 days
 * fifth: 8 days
 * ...
+
+If a process try to relist an already listed item the follow action happens:
+- one day is added to the expiration time.
+- the counter of listing times is not updated
+- Reason, user or other fields are updated.
