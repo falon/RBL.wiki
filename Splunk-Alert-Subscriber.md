@@ -19,7 +19,7 @@ _Pay attention: you should follow below steps._
 
 * Clone or download RBL Manager to Splunk host.
 * Copy `template-default` to `template` dir.
-* Copy `listEmail.con-default` to `listEmail.conf`
+* Copy `contrib/splunk/listEmail.con-default` to `contrib/splunk/listEmail.conf`
 * Copy `notifyDomains.conf-default` to `notifyDomains.conf`
 
 The webhook folder must be authentication less. If you use Apache you must add something like
@@ -117,6 +117,12 @@ quantity = 2
 
 ;Syslog */
 tag      = 'Email'
+
+;Splunk password of the username who own the webhook alert.
+;You must know it.
+splunkpassword = 'changeme'
+;Splunk daemon port
+splunkport = 8089
 ```
 
 The `notifyDomains.conf` contains a list of email address where to send a notification when an email address has been just listed. Every unique domain can have an email address to notify.
@@ -187,7 +193,7 @@ MEDIAMessaggi by sasl_username | addcoltotals label=Total\
 labelfield=sasl_username NumMessaggi TotDestinatari
 ```
 
-The `listUID.conf` is the default which you find in this package. It contains the instruction to list the usernames returned by Splunk with the trigger threshold higher than the trigger condition:
+The `listUID.conf` is like `listEmail.conf` and it has to be placed in the same directory (contrib/splunk/). It contains the instruction to list the usernames returned by Splunk with the trigger threshold higher than the trigger condition:
 ```
 ;Threshold value on trigger condition; the same which engage the alert
 threshold = 4
@@ -201,6 +207,12 @@ quantity = 2
 
 ;Syslog */
 tag      = 'Uid'
+
+;Splunk password of the username who own the webhook alert.
+;You must know it.
+splunkpassword = 'changeme'
+;Splunk daemon port
+splunkport = 8089
 ```
 
 The `notifyDomains.conf` contains a list of email address where to send a notification when an UID containing a domain (such as <user@domain>) has get listed. Every unique domain can have a different email address to be notified. The `notifyDomains.conf` configuration is global for every email/username list.
