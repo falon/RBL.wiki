@@ -1,26 +1,34 @@
 This is an example how to Splunk can extract alarm from log to inject an action somewhere.
 
-A result from Splunk alarm must save the output result in `$SPLUNK_HOME/bin/scripts/`. The Splunk installation must be in the same RBL Manager's host.
+A result from Splunk alarm must be sent to the RBL Manager site at the uri
 
-The output result compressed file must contain:
+http://<host>/contrib/splunk/readPost.php?conf=<fileconf>
+
+<host> is the RBL manager web host and <fileconf> is the configuration file.
+
+
+The CSV results_link of webhook contains:
 ```
 # header line (ignored)
-Time reference,item,NumMail,TotDest,TriggerThreshold,[others ignored for now]
+Time reference,item,NumMail,TotDest,TriggerThreshold
 ```
 The item is the to be listed item when it exceeds the trigger threshold. You could set a list threshold equal or higher than the trigger threshold.
 Usually the item is a from email address or username. Other cases not already tested.
 
-Splunk engages a RBL Manager script placed in $SPLUNK_HOME/bin/scripts/.
-
-_Pay attention: you should follow below steps before to move the `contrib` folder to `/usr/local/RBL` or elsewhere. You will break symlink otherwise._
+_Pay attention: you should follow below steps._
 
 * Clone or download RBL Manager to Splunk host.
-* Copy `contrib/splunk/template-default` to `contrib/splunk/template`
-* Copy `contrib/splunk/listEmail.con-default` to `contrib/splunk/listEmail.conf`
-* Copy `contrib/splunk/notifyDomains.conf-default` to `contrib/splunk/notifyDomains.conf`
-* Copy all files from the folder `contrib/splunk/*` to `$SPLUNK_HOME/bin/scripts/`
-   * You can run `createTar.sh` to make a `splunk.tgz` and unpack it in `$SPLUNK_HOME/bin/scripts/` of Splunk host.
-* Other RBL Manager files are useless, you can delete them.
+* Copy `template-default` to `template` dir.
+* Copy `listEmail.con-default` to `listEmail.conf`
+* Copy `notifyDomains.conf-default` to `notifyDomains.conf`
+
+The webhook folder must be authentication less. If you use Apache you must add something like
+```
+<Directory /var/www/html/RBL/contrib/splunk/webhook>
+    AuthType None
+    Require all granted
+</Directory>
+```
 
 ## Blocklist a sender envelope email address
 So, a working instance. You want list email sender envelope address which send too many mail during time. See at this Splunk alarm, based on Postfix log:
@@ -44,8 +52,8 @@ action.email.sendresults = 1
 action.email.subject.alert = ALARM: $name$
 action.email.to = you@example.com
 action.email.useNSSubject = 1
-action.script = 1
-action.script.filename = listEmail.sh
+action.webhook = 1
+action.webhook.param.url = http://server.example.com/RBL/contrib/splunk/webhook/readPost.php?conf=listEmail.conf
 alert.severity = 5
 alert.suppress = 0
 alert.track = 1
@@ -110,7 +118,6 @@ quantity = 2
 ;Syslog */
 tag      = 'Email'
 ```
-`listEmail.sh` read the arguments from Splunk result and transfers them to `listFromSplunk.php`. See at [this link](http://docs.splunk.com/Documentation/Splunk/6.5.1/Alert/Configuringscriptedalerts) to understand how scripted alerts work.
 
 The `notifyDomains.conf` contains a list of email address where to send a notification when an email address has been just listed. Every unique domain can have an email address to notify.
 The `template` folder contains a mail message template for this warning. Fell free to customize it.
@@ -143,8 +150,8 @@ action.email.reportServerEnabled = 0
 action.email.sendresults = 1
 action.email.subject = Your mail server has been abused - $name$
 action.email.to = postmaster@example.com
-action.script = 1
-action.script.filename = listUid.sh
+action.webhook = 1
+action.webhook.param.url = http://tst-msg02.csi.it/RBL/contrib/splunk/webhook/readPost.php?conf=listUID.conf
 alert.digest_mode = True
 alert.severity = 5
 alert.suppress = 0
@@ -180,7 +187,7 @@ MEDIAMessaggi by sasl_username | addcoltotals label=Total\
 labelfield=sasl_username NumMessaggi TotDestinatari
 ```
 
-The `listUid.conf` is the default which you find in this package. It contains the instruction to list the usernames returned by Splunk with the trigger threshold higher than the trigger condition:
+The `listUID.conf` is the default which you find in this package. It contains the instruction to list the usernames returned by Splunk with the trigger threshold higher than the trigger condition:
 ```
 ;Threshold value on trigger condition; the same which engage the alert
 threshold = 4
@@ -194,13 +201,6 @@ quantity = 2
 
 ;Syslog */
 tag      = 'Uid'
-```
-`listUid.sh` read the arguments from Splunk result and transfers them to `listFromSplunk.php`. See at [this link](http://docs.splunk.com/Documentation/Splunk/6.5.1/Alert/Configuringscriptedalerts) to understand how scripted alerts work. `listUid.sh` is:
-
-```
-#!/bin/bash
-cd /opt/splunk/bin/scripts/
-./listFromSplunk.php -c listUid.conf "$1" "$2" "$3" "$4" "$5" "$6" "$7" "$8"
 ```
 
 The `notifyDomains.conf` contains a list of email address where to send a notification when an UID containing a domain (such as <user@domain>) has get listed. Every unique domain can have a different email address to be notified. The `notifyDomains.conf` configuration is global for every email/username list.
