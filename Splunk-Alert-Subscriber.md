@@ -4,7 +4,7 @@ A result from Splunk alarm must be sent to the RBL Manager site at the uri
 
 http://\<host\>/contrib/splunk/readPost.php?conf=\<fileconf\>
 
-<host> is the RBL manager web host and <fileconf> is the configuration file.
+\<host\> is the RBL manager web host and \<fileconf\> is the configuration file.
 
 
 The CSV results_link of webhook contains:
