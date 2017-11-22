@@ -2,7 +2,7 @@ This is an example how to Splunk can extract alarm from log to inject an action 
 
 A result from Splunk alarm must be sent to the RBL Manager site at the uri
 
-http://<host>/contrib/splunk/readPost.php?conf=<fileconf>
+http://<host>/contrib/splunk/readPost.php?conf=\<fileconf\>
 
 <host> is the RBL manager web host and <fileconf> is the configuration file.
 
