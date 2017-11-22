@@ -15,7 +15,7 @@ Time reference,item,NumMail,TotDest,TriggerThreshold
 The item is the to be listed item when it exceeds the trigger threshold. You could set a list threshold equal or higher than the trigger threshold.
 Usually the item is a from email address or username. Other cases not already tested.
 
-_Pay attention: you should follow below steps._
+_Pay attention: you should follow below steps only if you haven't installed from RPM._
 
 * Clone or download RBL Manager to Splunk host.
 * Copy `template-default` to `template` dir.
