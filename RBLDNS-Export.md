@@ -18,7 +18,7 @@ The `default.conf` provides a description field TXT with a URI for the result lo
 - the object to query
 - the base64 encrypted long name of the list.
 
-> Hint: don't change this configuration if you don't really know what you want.
+> Hint: don't change this configuration if you don't really know what you are doing.
 
 You can export the list via crontab. For instance:
 
@@ -27,28 +27,16 @@ You can export the list via crontab. For instance:
 */30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.php -f ../conf.default -t whiteip
 */30 * * * * root cd /usr/local/RBL/contrib/rbldns/myrbl; ../exportdns.php -f ../conf.default -t spamip
 ```
-But if you run a systemd OS you better like to install systemd scripts (see **systemd** folder, and run `install.sh`).
-An example of systemd service is like this _/usr/lib/systemd/system/rbl-rbldns@.service_:
-```
-[Unit]
-Description = RBLDNS Exporter for %i list
-AssertPathExists=/usr/local/RBL/contrib/rbldns/yourbl
-After = syslog.target
+But if you installed RBL Manager by RPM, you will find the systemd timer `rbl-rbldns@<list name>`.
+You can see the systemd service in _/usr/lib/systemd/system/rbl-rbldns@.service_.
 
-[Service]
-WorkingDirectory=/usr/local/RBL/contrib/rbldns/yourbl
-Type = simple
-Restart=always
-RestartSec=1800s
-ExecStart = /usr/local/RBL/contrib/rbldns/exportdns.php -f ../conf.default -t %i
-
-[Install]
-WantedBy=multi-user.target
-```
 Enable an instance %i for each list name. For example
 
 `systemctl enable rbl-rbldns@spamip.service`
 `systemct start rbl-rbldns@spamip.service`
+
+By default, the systemd service save the lists into the folder `<localinst>/RBL/contrib/rbldns/yourbl`.
+Typically, `<localinst>` is `/usr/share`.
 
 Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync:
 _rsync.conf_
@@ -65,6 +53,6 @@ pid file = /run/rsyncd.pid
 # Module configuration
 [yourbl]
 comment = Welcome ~ rbl.example.com for Your DNSBL DNSWL
-path = /usr/local/RBL/contrib/rbldns/yourbl
+path = <localinst>/RBL/contrib/rbldns/yourbl
 ```
-Sorry, currently I have only tested the export of IP lists. The export of networks or domains already works, or it will work with some arrangement.
+Sorry, currently I have only tested the export of IP lists. The export of networks or domains should works too.
