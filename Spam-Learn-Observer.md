@@ -22,9 +22,17 @@ Well, it's time to list some requisites.
 - Splunk SDK to access Splunk logs. Please, grant access from RBL manager host to Splunk host. Download it from [Splunk site](http://dev.splunk.com/view/python-sdk/SP-CAAAEKC#sdk) and unzip it into Document Root `include`folder, or other location you specified in _splpath_ of `imap.conf`.
 - You must tell to this plugin which are the MX servers receiving the mails.
 
+## Quick install by RPM
+If you have installed RPM Manager by RPM you will find your environment already configured with Splunk SDK and a web interface at
+
+`http(s)://<host>/spamreport`
+
+where you find all every day learned mails and listed ips.
+You can enable the rbl-ipimap.timer to start a daily learn.
+
 ## Config
 
-First, enter `getip.php` and change the first line
+If you don't install by RBL, enter `getip.php` and change the first line
 ```
 $path='/web/RBL/';
 ```
@@ -69,7 +77,7 @@ user                    = username written to DB and to the system log.
 [report]
 onlyReport              = True | False (to report only without listing)
 ```
-It follow template for the web report and the path&config for Splunk SDK (download it from Splunk site as mentioned above).
+It follow template for the web report and the path&config for Splunk SDK.
 
 Pay attentions: if you contact splunkd in localhost, https works because the certificate matches localhost. Otherwise you must:
 * change certificate to match your fqdn Splunk server name, or
@@ -83,7 +91,7 @@ enableSplunkdSSL = false
 ```
 in your Splunk local _server.conf_.
 
-To see the report you can write following alias in your apache conf:
+If you don't install by RPM and you want see the report,  you can write following alias in your apache conf:
 ```
 Alias /spamreport "/usr/local/RBL/contrib/ipImap/report"
 <Directory "/usr/local/RBL/contrib/ipImap/report">
@@ -93,12 +101,12 @@ Alias /spamreport "/usr/local/RBL/contrib/ipImap/report"
         </RequireAll>
 </Directory>
 ```
-You will find bad reports, with mails non contributing to listing. Many reasons determine this (no message-ID, no auth username found, Received headers malformed, malformed mails).
+You will find bad reports too, with mails non contributing to listing. Many reasons determine this (no message-ID, no auth username found, Received headers malformed, malformed mails).
 
 ## Running
 To run this plugin you finally have to
 - switch the `$imapListActive` to **TRUE** in main `config.php`.
-- install this crontab
+- install this crontab or enable and start the `rbl-ipimap.timer`.
 ```
 # Run learn spam tool every day at 8
 0 8 * * * root /usr/local/RBL/contrib/ipImap/getip.php
