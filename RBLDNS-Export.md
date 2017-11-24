@@ -32,7 +32,7 @@ You can see the systemd service in _/usr/lib/systemd/system/rbl-rbldns@.service_
 
 Enable an instance %i for each list name. For example
 
-`systemctl enable rbl-rbldns@spamip.service`
+`systemctl enable rbl-rbldns@spamip.service`\n
 `systemct start rbl-rbldns@spamip.service`
 
 By default, the systemd service save the lists into the folder `<localinst>/RBL/contrib/rbldns/yourbl`.
