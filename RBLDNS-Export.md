@@ -36,10 +36,10 @@ Enable an instance %i for each list name. For example
 
 `systemct start rbl-rbldns@spamip.service`
 
-By default, the systemd service save the lists into the folder `<localinst>/RBL/contrib/rbldns/yourbl`.
+By default, the systemd service saves the lists into the folder `<localinst>/RBL/contrib/rbldns/yourbl`.
 Typically, `<localinst>` is `/usr/share`.
 
-Probably you would store these files in a Rsync server folder to let them available to the RBLDNS host through Rsync:
+Probably you would store these files within a Rsync server folder to let them available to the RBLDNS host:
 _rsync.conf_
 ```
 read only = yes
