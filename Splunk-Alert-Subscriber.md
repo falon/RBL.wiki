@@ -1,21 +1,27 @@
-This is an example how to Splunk can extract alarm from log to inject an action somewhere.
+Splunk can extract alarm from your mail log to inject a webhook action somewhere.
 
 A result from Splunk alarm must be sent to the RBL Manager site at the uri
 
-http://\<host\>/contrib/splunk/readPost.php?conf=\<fileconf\>
+http://\<host\>/contrib/splunk/webhoook/readPost.php?conf=\<fileconf\>
 
 \<host\> is the RBL manager web host and \<fileconf\> is the configuration file.
+The splunkd host must contanct the RBL Manager host.
+
+If you install RBL Manager by RPM we provide a virtualhost on port 8090 at uri /webhook. So, the Splunk webhook uri that you must configure is
+
+**http://\<host\>:8090/webhook/readPost.php?conf=\<fileconf\>**
 
 
-The CSV results_link of webhook contains:
+The `results_link` of webhook contains data in many format. We choose to manage the CSV form:
 ```
 # header line (ignored)
 Time reference,item,NumMail,TotDest,TriggerThreshold
+[... more line as above ...]
 ```
-The item is the to be listed item when it exceeds the trigger threshold. You could set a list threshold equal or higher than the trigger threshold.
-Usually the item is a from email address or username. Other cases not already tested.
+Every item has the to be listed when it exceeds the trigger threshold. You could set a list threshold equal or higher than the trigger threshold.
+Usually the item is a from email address or a username.
 
-_Pay attention: you should follow below steps only if you haven't installed from RPM._
+## Non installed by RPM? Some hints to install
 
 * Clone or download RBL Manager to Splunk host.
 * Copy `template-default` to `template` dir.
@@ -53,7 +59,7 @@ action.email.subject.alert = ALARM: $name$
 action.email.to = you@example.com
 action.email.useNSSubject = 1
 action.webhook = 1
-action.webhook.param.url = http://server.example.com/RBL/contrib/splunk/webhook/readPost.php?conf=listEmail.conf
+action.webhook.param.url = http://server.example.com:8090/webhook/readPost.php?conf=listEmail.conf
 alert.severity = 5
 alert.suppress = 0
 alert.track = 1
@@ -157,7 +163,7 @@ action.email.sendresults = 1
 action.email.subject = Your mail server has been abused - $name$
 action.email.to = postmaster@example.com
 action.webhook = 1
-action.webhook.param.url = http://tst-msg02.csi.it/RBL/contrib/splunk/webhook/readPost.php?conf=listUID.conf
+action.webhook.param.url = http://server.example.com:8090/webhook/readPost.php?conf=listUID.conf
 alert.digest_mode = True
 alert.severity = 5
 alert.suppress = 0
