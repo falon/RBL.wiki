@@ -42,3 +42,4 @@ $tag            .= 'AmavisLDAP';
 ```
 Usually you have to configure only the LDAP authentication. You have to provide a valid bind user with write access on the base tree.
 
+If you have installed RBL-Manager by RPM you will find exportAmavisLdap.php only. You still have to enable the timer systemd scripts `rbl-amavis.timer`.
