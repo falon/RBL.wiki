@@ -34,7 +34,7 @@ The `oldestday` is the oldest date to search from.
 
 If you have DSPAM, a "level" is calculated as done by the [dspam-spamassassin plugin](https://github.com/elubow/dspam-spamassassin).
 
-If you use Spamassassin and DSPAM too, you can install the [dspam-spamassassin plugin](https://github.com/elubow/dspam-spamassassin). With `dspamtospamass = true` the dspam "level" and classification is exctracted directly from Spamassassin headers and they are not calculated from DSPAM headers.
+If you use Spamassassin and DSPAM too, you can install the [dspam-spamassassin plugin](https://github.com/elubow/dspam-spamassassin). With `dspamtospamass = true` the dspam "level" and classification are exctracted directly from Spamassassin headers and they are not calculated from DSPAM headers.
 
 ## DSPAM Learn on error
 With `learn = dspamc` an interactive button let you to learn your mail with DSPAM through dspamc. A DSPAM header must expose the signature, because DSPAM use it to learn.
