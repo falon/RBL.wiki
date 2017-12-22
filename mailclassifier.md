@@ -9,7 +9,7 @@ From contrib/RPM download the rblmanager-mailClassifier package and install it t
 
 `yum install rblmanager-mailClassifier`
 
-The package searches for dependecies the same version of `mailclassifier` and `dspam-client` (you can find it on EPEL).
+The package searches for dependecies the same version of `rblmanager` and `dspam-client` (you can find it on EPEL).
 The `dspam-client` is a cheap tool, don't worry if you don't use it.
 
 # Configuration
