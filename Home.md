@@ -6,6 +6,7 @@ Welcome to the RBL Plugins wiki!
 - [Spam Learn Observer](Spam-Learn-Observer)
 - [miltertab List](miltertab)
 - [Security Grant](Security-grant-hints)
+- [Mail Classifier](mailclassifier)
 
 ## Integration
 - [Postfix Usage](Postfix-usage)
