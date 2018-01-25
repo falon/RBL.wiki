@@ -56,4 +56,4 @@ pid file = /run/rsyncd.pid
 comment = Welcome ~ rbl.example.com for Your DNSBL DNSWL
 path = <localinst>/RBL/contrib/rbldns/yourbl
 ```
-Sorry, currently I have only tested the export of IP lists. The export of networks or domains should works too.
+Sorry, currently I have only tested the export of IP and domain lists. The export of networks should works too.
