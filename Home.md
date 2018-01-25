@@ -31,7 +31,7 @@ If a process try to relist an already listed item the follow action happens:
 - Reason, user or other fields are updated.
 
 ## About domain list (uribl)
-Popular software as Spamassassin perform domain rbl check. As written in Spamassassin documentation (as 3.4 version):
+Popular software as Spamassassin perform domain rbl check. As written in Spamassassin [documentation](https://spamassassin.apache.org/full/3.4.x/doc/Mail_SpamAssassin_Plugin_URIDNSBL.txt) (as 3.4 version):
 >        An RHSBL zone is one where the domain name is looked up, as a
 >        string; e.g. a URI using the domain "foo.com" will cause a lookup of
 >        "foo.com.uriblzone.net". Note that hostnames are stripped from the
