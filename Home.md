@@ -39,5 +39,5 @@ Popular software as Spamassassin perform domain rbl check. As written in Spamass
 >        look up "bar.com.uriblzone.net", and "foo.bar.co.uk" will look up
 >        "bar.co.uk.uriblzone.net".
 
-So, if you list "foo.bar.co.uk" is useless, because if a mail contains this domain, Spamassassin will check only "bar.co.uk" in your zone.
+So, add "foo.bar.co.uk" to list is useless, because if a mail contains this domain, Spamassassin will check only "bar.co.uk" in your zone.
 This is why RBL-Manager validate the input domain against the first upper level domain with NS record, and try to list it.
