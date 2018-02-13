@@ -1,6 +1,6 @@
 Many webmails provide a tool to mark as spam/non spam received messages. When you mark the mail, a pristine copy of that is redirected to an email address.
 
-With this tool you access through IMAP to the trap email account and you collect all marked mails. So you can define rules to list sender originating IP addresses.
+With this tool you access through IMAP to the trap email account and you collect all marked mails. So you can define rules to list sender originating IP addresses or URI body domains too.
 
 The process, to be safe, needs to know:
 - the MSA used to forward marked mail to the IMAP account, using SMTP-Auth
@@ -8,7 +8,7 @@ The process, to be safe, needs to know:
 
 Emails contained in the mailbox which aren't forwarded from known MSAs, or which aren't received from our MX will be ignored.
 
-The process collects statistics about IP originating the mails and username marking the mails. Typically usernames are not present in headers. So we look for username in Splunk log starting by the Message-ID. BTW, if the mail doesn't have a Message-ID, it will be ignored.
+The process collects statistics about IP originating the mails, domains in URIs body and username marking the mails. Typically usernames are not present in headers. So we look for username in Splunk log starting by the Message-ID. BTW, if the mail doesn't have a Message-ID, it will be ignored.
 
 Well, it's time to list some requisites.
 
@@ -55,27 +55,45 @@ msalearn	    = a regex PCRE to identify forwarding MSA
 [mx_hostname]
 list of your MX names
 
-[listing]
+[listingip]
 ; In MySQL Language. See at config.php for list names
 quantity[spam]          = number
 unit[spam]              = DAY|WEEK|MONTH|YEAR
 list[spam]              = list name
 ; Thresholds
 ; read at least <ip> ip learned by <uid> different uids
-thresholdip[spam]       = number of time the ip has been marked
+threshold[spam]       = number of time the ip has been marked
 thresholduid[spam]      = number of usernames marked the same ip
+onlyReport[spam]        = TRUE|FALSE
 
 quantity[ham]           = the same valid for [spam]
 unit[ham]               = 
 list[ham]               = 
 ;Thresholds (same mean as spam)
-thresholdip[ham]        = 
+threshold[ham]        = 
 thresholduid[ham]       = 
+onlyReport[spam]        = TRUE|FALSE (to report only, without listing)
 
-user                    = username written to DB and to the system log.
+[listingdom]
+; In MySQL Language. See at config.php for list names
+quantity[spam]          = 5
+unit[spam]              = DAY
+list[spam]              = 'Spam Domain'
+; Thresholds
+; read at least <dom> domain learned by <uid> different uids
+threshold[spam]         = 10
+thresholduid[spam]      = 6
+onlyReport[spam]        = TRUE
+
+quantity[ham]           = 1
+unit[ham]               = WEEK
+list[ham]               = 'White Domain'
+;Thresholds
+threshold[ham]          = 6
+thresholduid[ham]       = 3
+onlyReport[ham]         = TRUE
 
 [report]
-onlyReport              = True | False (to report only without listing)
 ```
 It follow template for the web report and the path&config for Splunk SDK.
 
