@@ -74,4 +74,4 @@ The _HASHBL_RBLM_SPAM_ rule is an example about how to use an HASHBL with the Sp
 
 This means that in the RBLMS you can add a text of one word or text of two words separated by spaces.
 
-Spamassassin minimum version **3.4.6** is required.
+Spamassassin minimum version **3.4.6** is required. Unfortunately at this version Spamassassin doesn't support UTF8 regular expression, such as `([\p{L}\p{M}\d\S]+)`.
