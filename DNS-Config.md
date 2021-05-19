@@ -10,10 +10,11 @@ Your rbldns config to write is something like
         [...]
         whiteip.rbl.example.com:ip4tset:yourbl/whiteip \
         spamip.rbl.example.com:ip4tset:yourbl/spamip \
-        uribl.rbl.example.com:dnset:yourbl/spamdomain
+        uribl.rbl.example.com:dnset:yourbl/spamdomain \
+        spamhash.rbl.example.com:dnset:yourbl/spamhash
 ```
 
-If you forward to BIND, you could have in named.conf:
+If you forward to BIND, you could have in _named.conf_:
 ```
 zone "rbl.example.com" {
   type master;
@@ -37,6 +38,12 @@ zone "spamip.rbl.example.com" IN {
 };
 
 zone "spamdomain.rbl.example.com" IN {
+        type forward;
+        forward first;
+        forwarders { 127.0.0.1 port 1053; };
+};
+
+zone "spamhash.rbl.example.com" IN {
         type forward;
         forward first;
         forwarders { 127.0.0.1 port 1053; };
