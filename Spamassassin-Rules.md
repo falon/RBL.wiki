@@ -35,8 +35,39 @@ describe        URIBL_RBLM_SPAM  Contains an URL listed in the Spam URIBL RBLM
 tflags          URIBL_RBLM_SPAM  net domains_only
 endif
 
+if can(Mail::SpamAssassin::Plugin::HashBL::has_hashbl_bodyre)
+# https://cwiki.apache.org/confluence/display/SPAMASSASSIN/WritingRulesAdvanced
+# https://www.fileformat.info/info/unicode/char/search.htm
+# à = \x{00E0}\x{c3a0}
+# è = \x{00E8}\x{c3a8}
+# ì = \x{00EC}\x{c3ac}
+# ò = \x{00F2}\x{c3b2}
+# ù = \x{00F9}\x{c3b9}
+# À = \x{00C0}\x{c380}
+# È = \x{00C8}\x{c388}
+# Ì = \x{00CC}\x{c38c}
+# Ò = \x{00D2}\x{c392}
+# Ù = \x{00D9}\x{c399}
+
+body            __HASHBL_RBLM_SPAM1      eval:check_hashbl_bodyre('spamhash.rbl.example.com', 'sha1/max=10/shuffle', '([\d\S(?:\xE0|\xC3\xA0)(?:\xE8|\xC3\xA8)(?:\xEC|\xC3\xAC)(?:\xF2|\xC3\xB2)(?:\xF9|\xC3\xB9)(?:\xC0|\xC3\x80)(?:\xC8|\xC3\x88)(?:\xCC|\xC3\x8C)(?:\xD2|\xC3\x92)(?:\xD9|\xC3\x99)]+[\ \t]+[\d\S(?:\xE0|\xC3\xA0)(?:\xE8|\xC3\xA8)(?:\xEC|\xC3\xAC)(?:\xF2|\xC3\xB2)(?:\xF9|\xC3\xB9)(?:\xC0|\xC3\x80)(?:\xC8|\xC3\x88)(?:\xCC|\xC3\x8C)(?:\xD2|\xC3\x92)(?:\xD9|\xC3\x99)]+)', '^127\.0\.0\.2')
+describe        __HASHBL_RBLM_SPAM1      Two word pattern listed in RBLMS HASH Blocklist grouping from first word.
+
+body            __HASHBL_RBLM_SPAM2      eval:check_hashbl_bodyre('spamhash.rbl.example.com', 'sha1/max=10/shuffle', '^\s*[\d\S(?:\xE0|\xC3\xA0)(?:\xE8|\xC3\xA8)(?:\xEC|\xC3\xAC)(?:\xF2|\xC3\xB2)(?:\xF9|\xC3\xB9)(?:\xC0|\xC3\x80)(?:\xC8|\xC3\x88)(?:\xCC|\xC3\x8C)(?:\xD2|\xC3\x92)(?:\xD9|\xC3\x99)]+[\ \t]+|([\d\S(?:\xE0|\xC3\xA0)(?:\xE8|\xC3\xA8)(?:\xEC|\xC3\xAC)(?:\xF2|\xC3\xB2)(?:\xF9|\xC3\xB9)(?:\xC0|\xC3\x80)(?:\xC8|\xC3\x88)(?:\xCC|\xC3\x8C)(?:\xD2|\xC3\x92)(?:\xD9|\xC3\x99)]+[\ \t]+[\d\S(?:\xE0|\xC3\xA0)(?:\xE8|\xC3\xA8)(?:\xEC|\xC3\xAC)(?:\xF2|\xC3\xB2)(?:\xF9|\xC3\xB9)(?:\xC0|\xC3\x80)(?:\xC8|\xC3\x88)(?:\xCC|\xC3\x8C)(?:\xD2|\xC3\x92)(?:\xD9|\xC3\x99)]+)', '^127\.0\.0\.2')
+describe        __HASHBL_RBLM_SPAM2      Two word pattern listed in RBLMS HASH Blocklist grouping from second word.
+
+body            __HASHBL_RBLM_SPAM3      eval:check_hashbl_bodyre('spamhash.rbl.example.com', 'sha1/max=10/shuffle', '([\d\S(?:\xE0|\xC3\xA0)(?:\xE8|\xC3\xA8)(?:\xEC|\xC3\xAC)(?:\xF2|\xC3\xB2)(?:\xF9|\xC3\xB9)(?:\xC0|\xC3\x80)(?:\xC8|\xC3\x88)(?:\xCC|\xC3\x8C)(?:\xD2|\xC3\x92)(?:\xD9|\xC3\x99)]+)', '^127\.0\.0\.2')
+describe        __HASHBL_RBLM_SPAM3      One word pattern listed in RBLMS HASH Blocklist.
+
+meta            HASHBL_RBLM_SPAM         ( __HASHBL_RBLM_SPAM1 || __HASHBL_RBLM_SPAM2 || __HASHBL_RBLM_SPAM3 )
+describe        HASHBL_RBLM_SPAM         Residual Spam Hash listed in RBLMS SPAM Blocklist.
+tflags          HASHBL_RBLM_SPAM         net multiple nosubject
+endif
+
 ## Score
 score RCVD_IN_RBLM_SPAMIP         10.0
 score RCVD_IN_RBLM_WHITEIP       -10.0
 score URIBL_RBLM_SPAM             6.5
+score HASHBL_RBLM_SPAM            6.5
 ```
+
+The _HASHBL_RBLM_SPAM_ rule is an example about how to use an HASHBL with the Spamassassin **HASHBL Plugin**. Every paragraph of the mail is checked in patterns of one word or two words. The UTF8 characters `à` `è` `ì` `ò` `ù` are allowed. Spamassassin minimum version 3.4.6 is required.
