@@ -70,4 +70,8 @@ score URIBL_RBLM_SPAM             6.5
 score HASHBL_RBLM_SPAM            6.5
 ```
 
-The _HASHBL_RBLM_SPAM_ rule is an example about how to use an HASHBL with the Spamassassin **HASHBL Plugin**. Every paragraph of the mail is checked in patterns of one word or two words. The UTF8 characters `à` `è` `ì` `ò` `ù` are allowed. Spamassassin minimum version 3.4.6 is required.
+The _HASHBL_RBLM_SPAM_ rule is an example about how to use an HASHBL with the Spamassassin **HASHBL Plugin**. Every paragraph of the mail is checked in patterns of one word or two words. The UTF8 characters `à` `è` `ì` `ò` `ù` are allowed.
+
+This means that in the RBLMS you can add a text of one word or text of two words separated by spaces.
+
+Spamassassin minimum version **3.4.6** is required.
