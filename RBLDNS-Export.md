@@ -36,6 +36,12 @@ Enable an instance %i for each list name. For example
 
 `systemct start rbl-rbldns@spamip.service`
 
+Each systemd service unit read the configuration file `conf.%i`. You can create symlink to `conf.default` for each instance. Ie:
+
+`conf.spamip -> conf.default`
+
+If you have a spamhash list we suggest to use just the provided `conf.spamhash` file.
+
 By default, the systemd service saves the lists into the folder `<localinst>/RBL/contrib/rbldns/yourbl`.
 Typically, `<localinst>` is `/usr/share`.
 
