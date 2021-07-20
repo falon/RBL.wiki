@@ -56,6 +56,7 @@ msalearn	    = a regex PCRE to identify forwarding MSA
 list of your MX names
 
 [listingip]
+forcewhite              = FALSE
 ; In MySQL Language. See at config.php for list names
 quantity[spam]          = number
 unit[spam]              = DAY|WEEK|MONTH|YEAR
@@ -75,6 +76,7 @@ thresholduid[ham]       =
 onlyReport[spam]        = TRUE|FALSE (to report only, without listing)
 
 [listingdom]
+forcewhite              = FALSE
 ; In MySQL Language. See at config.php for list names
 quantity[spam]          = 5
 unit[spam]              = DAY
@@ -95,6 +97,7 @@ onlyReport[ham]         = TRUE
 
 [report]
 ```
+
 It follow template for the web report and the path&config for Splunk SDK.
 
 Pay attentions: if you contact splunkd in localhost, https works because the certificate matches localhost. Otherwise you must:
@@ -120,6 +123,8 @@ Alias /spamreport "/usr/local/RBL/contrib/ipImap/report"
 </Directory>
 ```
 You will find bad reports too, with mails non contributing to listing. Many reasons determine this (no message-ID, no auth username found, Received headers malformed, malformed mails).
+
+`forcewhite` helps you to minimize false positive. Let suppose a value is classified to be added in a whitelist. When `forcewhite` is `FALSE`, if the value is listed in a dependent blocklist already, then it isn't listed in the whitelist. When `forcewhite` is `TRUE`, if the value is listed in a dependent blocklist already, then it is delisted from the blocklist and it is listed in the whitelist.
 
 ## Running
 To run this plugin you finally have to
