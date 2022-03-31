@@ -10,7 +10,7 @@ Emails contained in the mailbox which aren't forwarded from known MSAs, or which
 
 The process collects statistics about IP originating the mails, domains in URIs body and username marking the mails. Typically usernames are not present in headers. So we look for username in Splunk log starting by the Message-ID. BTW, if the mail doesn't have a Message-ID, it will be ignored.
 
-The process collects the ham mails first. Then it collects the spam mails. DNSWLs take precedence. IP or domains are added to Spam RBL only if they aren't already listed in dependent Whitelists. If the process classifies an IP or domain to be whitelisted, if the item is already spam listed is first delisted from Spam list and after whitelisted.
+The process collects the ham mails first. Then it collects the spam mails. DNSWLs take precedence. IP or domains are added to Spam RBL only if they aren't already listed in dependent Whitelists. If the process classifies an IP or domain to be whitelisted, if the item is already spam listed is first delisted from Spam list and after whitelisted. See at `forcewhite` config option.
 
 Well, it's time to list some requisites.
 
